@@ -203,6 +203,10 @@ To read the secret some other way, give the middleware a function: `google2fa.Mi
 - **Not ported:** the `LoginViaRemember` listener, as Laravel Go doesn't tell whether a login came from the remember cookie, so a user logged in by it is asked for a code; the `auth` and `guard` settings, as the middleware reads the user of the route's own authentication; `throw_exceptions`, as Go has none, and the middleware answers `400` instead; the EPS and Imagick QR code backends (SVG and PNG are built in, with [rsc.io/qr](https://pkg.go.dev/rsc.io/qr)); the secret prefix of `generateSecretKey`, and the check that a secret's length is a power of 2 for old Google Authenticator versions; throttling, which the PHP package leaves to the application too.
 - **Secrets** may be lowercase or padded, and of any length from 16 characters that base32 allows.
 
+## Contributing
+
+Contributions are welcome, from bug reports to the features of the Laravel package that aren't ported yet. If you use the package and miss something, open an issue or send a pull request. [CONTRIBUTING.md](CONTRIBUTING.md) explains how to run the checks.
+
 ## License
 
 MIT. See [LICENSE.md](LICENSE.md).
