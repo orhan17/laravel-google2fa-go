@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Two-factor authentication</title>
+</head>
+<body>
+    <main>
+        <h1>Two-factor authentication</h1>
+        <p>Type the code that your authenticator app shows.</p>
+        <form method="POST"{{with .Action}} action="{{.}}"{{end}}>
+            {{csrfField}}
+            <label for="{{.Input}}">One Time Password</label>
+            <input id="{{.Input}}" name="{{.Input}}" type="text" inputmode="numeric" autocomplete="one-time-code" autofocus required>
+            {{with error .Input}}<p role="alert">{{.}}</p>{{end}}
+            <button type="submit">Verify</button>
+        </form>
+    </main>
+</body>
+</html>
