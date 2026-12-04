@@ -7,6 +7,7 @@ import (
 	"time"
 
 	"go.laravel.com/laraveltest"
+	"go.laravel.com/rate"
 
 	google2fa "github.com/orhan17/laravel-google2fa-go"
 )
@@ -23,12 +24,16 @@ func TestTheDefaultsAreThePHPPackages(t *testing.T) {
 		SecretColumn: "google2fa_secret",
 		SecretLength: 32,
 		TOTP:         google2fa.TOTP{Algorithm: google2fa.SHA1, Digits: 6, Period: 30 * time.Second, Window: 1},
-		Route:        "google2fa",
-		View:         "google2fa::index",
+		// Throttling is the port's own: the PHP package has none.
+		Throttle: rate.PerMinute(5),
+		Route:    "google2fa",
+		View:     "google2fa::index",
 		Messages: google2fa.Messages{
-			WrongOTP:      "The 'One Time Password' typed was wrong.",
-			CannotBeEmpty: "One Time Password cannot be empty.",
-			Required:      "One Time Password is required.",
+			WrongOTP:        "The 'One Time Password' typed was wrong.",
+			CannotBeEmpty:   "One Time Password cannot be empty.",
+			Required:        "One Time Password is required.",
+			TooManyAttempts: "Too many wrong codes. Try again in :seconds seconds.",
+			Misconfigured:   "Two-factor authentication isn't set up right for your account. Contact support.",
 		},
 	}
 	// DeepEqual holds two funcs equal only when both are nil.
