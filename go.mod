@@ -3,7 +3,7 @@ module github.com/orhan17/laravel-google2fa-go
 go 1.27
 
 require (
-	go.laravel.com v0.1.1
+	go.laravel.com v0.3.0
 	rsc.io/qr v0.2.0
 )
 
