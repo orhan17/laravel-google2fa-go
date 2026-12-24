@@ -122,6 +122,8 @@ google2fa.New(func(cfg *google2fa.Config) {
 })
 ```
 
+With Inertia, `Respond` can render a page of your application. [examples/inertia](examples/inertia) has the Go function and a React page to copy.
+
 On routes without a session, such as API routes, there's nothing to remember a code in, so every request must carry one. With `ForbidOldPasswords` on, each code works once, so such a client can make one request per code, about one each 30 seconds.
 
 ### Throttling
